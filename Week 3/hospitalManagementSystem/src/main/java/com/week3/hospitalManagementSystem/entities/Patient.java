@@ -10,6 +10,8 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @ToString
@@ -34,4 +36,14 @@ public class Patient {
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @OneToOne
+    //? naming of this column is: this name + other table P.K name , but now changed
+    @JoinColumn(name = "Patient_insurance" , unique = true) // this should be always on owing side ,
+    private Insurance insurance; //owning side
+
+    //! for the byDirectional mapping we are doing this so that from the patient we can access that , but a new column will not create in this
+
+    @OneToMany(mappedBy = "patient") // inverse side
+    private List<Appointment> appointments = new ArrayList<>();
 }
