@@ -4,11 +4,11 @@ spring:
       client:
         registration:
           google:
-            client-id: 504473180641-1f56l8n3qkj49rpc2f7htm6r22nfkntl.apps.googleusercontent.com
-            client-secret: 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
+            client-id: 
+            client-secret: 
           github:
-            client-id: ofujasldkfjalsf
-            client-secret: aldsjflaksdjfkl
+            client-id: 
+            client-secret: 
           facebook:
-            client-id: asldfjlaksfjlkasjfd
-            client-secret: asldfjalskdfkjalk
+            client-id: 
+            client-secret: 
