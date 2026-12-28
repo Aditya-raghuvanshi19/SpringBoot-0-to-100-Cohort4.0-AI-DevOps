@@ -1,0 +1,24 @@
+L- 4.4 Rest Client
+
+- it is help to get data which is present on some other third party server into our application,
+- these all are the HTTP client which is used to called other HTTP Rest API services
+-- before this rest client we have rest template but now we only using the upgraded way rest client
+- we have other http client which is web client to get data in non-blocking manner
+-- rest client - get data in synchronous blocking manner(code get block until we get the data)
+- web clint - get data in asynchronous non-blocking manner + data , we use web flux in this
+
+rest client is present into the spring boot web dependency
+
+# Logging:
+- logging.level.root=INFO
+This sets the default logging level for the entire application. , by default info level
+- logging.level.com.myPackageName=DEBUG
+This overrides the root level for that specific package and its subpackages.
+basically means:
+"Give me normal INFO logging everywhere, but give me more detailed DEBUG logging for my own application package."
+
+Logback configuration - this the rolling log , where we want that different kind of log will go to different files like log for day 1 , log for day 2 so in order to do this we have to configure log back
+this log-back con not be configure from application.properties file we have create a configuration XML file for this - logback-spring.xml , name the file anything you want
+
+#Spring boot Actuator :
+this is providing health check matrix and how many beans are their how the server configuration have been done what is the heap term how many threads are their  a lot more info we can get about application via different APIs and end points , these all comes by the dependency

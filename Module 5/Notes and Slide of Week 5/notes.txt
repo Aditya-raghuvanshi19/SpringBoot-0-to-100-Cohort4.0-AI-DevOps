@@ -1,0 +1,12 @@
+In the authentication prepective their can be two way :
+Stateless - it do not require to check into the DB for sesssion check the client request it self capable for the providing the authentication ex - JWT  token
+Stetefull - in the when the user login the session has been created and store into the DB with the some valid time , and send the session id along with the response ,and these session id is going to be store in browser cache or cookies and on every client request the session id comes and the server check the validity into the DB if it is valid then response gonna process.
+these session is maintain on the server side
+
+springSecurityFilterChain - the bean created from this kept inbetween the client and the servet dispatcher and before going the request to the controller it passed the series of filter by this bean
+
+
+in the login request along with the JSESSIONID , _csrf token also pass to the server and in the server if the db is not configured for authentication then it use the local memory which is Ram to store the session id and csrf token along with the is valid flag if that flag is tru then only user can access the end point
+if you log out the JSESSIONID may present in the browser cookies inside the Application tab but in the backend server it is marked as invalid 
+
+in the default login page the _csrf tooken is provided in the html login page provided by  spring securities

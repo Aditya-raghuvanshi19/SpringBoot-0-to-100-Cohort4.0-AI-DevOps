@@ -1,0 +1,10 @@
+L- 4.4 Rest Client
+
+- it is help to get data which is present on some other third party server into our application,
+- these all are the HTTP client which is used to called other HTTP Rest API services
+-- before this rest client we have rest template but now we only using the upgraded way rest client
+- we have other http client which is web client to get data in non-blocking manner
+-- rest client - get data in synchronous blocking manner(code get block until we get the data)
+- web clint - get data in asynchronous non-blocking manner + data , we use web flux in this
+
+rest client is present into the spring boot web dependency

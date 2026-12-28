@@ -1,0 +1,59 @@
+L-5.3
+the by default implementation of the UserDetailsService by the class - InMemoryUserDetailsManager is the inMemory stored user it is targeting to do the authentication ,
+one way is the default username and password given by spring security or the user defined user and pass in the application.properties file in the application and it uses the default login page that is why we generally not use this and do our own implementation of the UserDetailsService
+
+L-5.4
+we have the securityFilterChain that get auto register by the delegatingFilterProxy on our behalf when we add spring security
+we can add or remove the filter chain from the securityFilterChain as our own requirement so for this we have to config our own springSecurity configuration into config folder
+and to want to use the created security config in our application then we have to add annotation - @EnableWebSecurity with that we can say the spring security that hey we want to configure the springSecurityChainFilter
+
+and now we can create the Bean of the SecurityFilterChain
+we have to pass the httpSecurity object to build and return the SecurityFilterChain
+
+when we are returning the SecurityFilterChain from the httpSecurity then we have to give the formLogin as that is mandatory other wise that default form login wil not work
+the default form login is use the in data memory function which is using the stored user in the Ram or the application properties files
+
+but we generally not use the .formLogin from the httpSecurity because we have to use the by default login page given or we can also give our own route apart from /login and then we have to put the same .html login page into the template folder of the same backend application
+.formLogin(formLoginConfig -> formLoginConfig.loginPage("/newLogin.html"))
+
+
+these days no one use default login feature we use JWT now for login because that is the new NOrm for these days
+we do not relying on the StateFull we will go StateLess we also do not store and Session and not even use the CSRF because in the web security concept we use the CSRF when the frontEnd is present into the same application where the backend present means the same application
+but when the FE hosted on other server BE hosted on somewhere other server then we use the JWT token
+
+
+so the best way is to not define the .FormLogin function for the building of the httpSecurity just skip that so it will seize to work the default login page and flow
+if want to use then do  .formLogin(Customizer.withDefaults());
+
+but in the flow of default or the use of default  formLogin, if you have implemented the UserDetailsService interface to take the UserDetails from the DB then it will do query into the DB to get the User instead of searching that in the RAM memory or the application.properties file
+if we remove out implementation then it will use the by default implementation that is InMemoryUserDetailsManager
+
+session creation types:
+ALWAYS - always create and always use
+NEVER - create but never use
+IF_REQUIRED - never create but can use if present
+STATELESS - never create and never use
+
+if you given stateless then the default login page and flow will not work because no session id is created so we have to move to the stateless approach by JWT and not write function for .formLogin
+
+L-5.5
+JWT is generally use to send non-sensitive data
+we are not deling with the confidnetiality in case of JWT
+it is not encryption , encyption is where we encrpt our data and no one can read that
+here we check that the data is not tempered that data in between and the data is authentic and coming from the reliable source
+
+any one in between can see the data what is passed but they can not tempered the data because the destination will only accept the data form valid source
+
+signature in the jwt part plays a main role to check that data is not tempered
+
+in the jwt payload we pass generally the data that is non sensitive, we do not put password in payload and that is not require , we only put data info that are relavent and require and non sensitive
+Header : contains the algorithm which we are using to create the JWT  token
+payload - the data want to share with issue time
+signature - we have secreata key and we store that on the server in property file
+we pass the first two part with the secret key to the algorithm - HM4C-SH4256 and what ever we get convert into the base 64 and that is encoded signature we use this as the 3rd part
+Symmetric secret key creation , Asymmetric secret key creation (RSA base secreate and public key authentication)
+
+JWT verification: server create the JWT and sent to the user app and it store that into browser cookies or local storage and in the subsequent request jwt token share and server verify that and valida then return the required output
+How server verify : sever split into 3 part again  , the same process of creating the signature server create that and if that match with the coming signature then valid
+server not keeping track of any session id or not keeping any track of toeken on the server side DB , that is why it is state less and work very smooth twith multiple server becuase no dependency of the auth server to verify that token with the DB
+refer jwt.io
